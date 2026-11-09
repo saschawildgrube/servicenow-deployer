@@ -23,6 +23,7 @@
         <scope>x_snc_deployer</scope>
         <scoped_administration>false</scoped_administration>
         <short_description>The tool for a fully automated CICD pipeline.</short_description>
+        <sn_managed>false</sn_managed>
         <source>x_snc_deployer</source>
         <store_correlation_id/>
         <store_url/>

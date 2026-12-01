@@ -79,6 +79,7 @@
         <requires_authentication>true</requires_authentication>
         <requires_snc_internal_role>true</requires_snc_internal_role>
         <short_description>Returns the Sys IDs of a credential record and the mid server based on the url.</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
         <sys_class_name>sys_ws_operation</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2024-12-27 15:49:34</sys_created_on>

@@ -17,6 +17,7 @@
         <menu/>
         <name>Deployer WORK IN PROGRESS</name>
         <package_json/>
+        <package_resolver_version/>
         <private>false</private>
         <restrict_table_access>false</restrict_table_access>
         <runtime_access_tracking>permissive</runtime_access_tracking>
@@ -33,9 +34,9 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2023-01-10 08:56:01</sys_created_on>
         <sys_id>394148f9db1c2d906a03dad1f396197a</sys_id>
-        <sys_mod_count>30</sys_mod_count>
+        <sys_mod_count>31</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-20 13:13:43</sys_updated_on>
+        <sys_updated_on>2026-11-20 16:25:04</sys_updated_on>
         <template/>
         <trackable>true</trackable>
         <uninstall_blocked>false</uninstall_blocked>
@@ -49,6 +50,7 @@
         <x_snc_devtools_repo_url>https://github.com/saschawildgrube/servicenow-deployer.git</x_snc_devtools_repo_url>
         <x_snc_devtools_showstopper>false</x_snc_devtools_showstopper>
         <x_snc_devtools_showstopper_details/>
+        <x_snc_devtools_type>cicd</x_snc_devtools_type>
         <x_snc_wildgrubelab_test/>
         <x_snc_wildgrubelab_test2/>
     </sys_app>

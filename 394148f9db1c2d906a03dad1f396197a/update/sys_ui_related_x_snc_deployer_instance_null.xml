@@ -2,6 +2,7 @@
     <sys_ui_related sys_domain="global" table="x_snc_deployer_instance" version="2" view="">
         <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
             <filter/>
+            <group_by_field/>
             <list_id display_value="Instance - Default view" name="x_snc_deployer_instance" related_list="NULL" sys_domain="global" view="Default view">b66c869c1bdeb1106c17fdd49b4bcb46</list_id>
             <order_by/>
             <position>0</position>

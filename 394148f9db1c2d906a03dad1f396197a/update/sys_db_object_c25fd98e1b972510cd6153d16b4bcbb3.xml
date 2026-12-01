@@ -16,7 +16,7 @@
         <label>Repository Application Status</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_deployer_repository_application_status</name>
-        <number_ref/>
+        <number_ref display_value="RAS-">2e2bf532e4a346f995cbdd55fe44de91</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

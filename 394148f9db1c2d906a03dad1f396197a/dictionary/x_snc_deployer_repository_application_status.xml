@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="c25fd98e1b972510cd6153d16b4bcbb3" label="Repository Application Status" max_length="40" name="x_snc_deployer_repository_application_status" type="collection">
-        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
         <element attributes="no_truncate=true" label="Repository Url" mandatory="true" max_length="200" name="repo_url" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Runtime ms" max_length="40" name="runtime_ms" type="integer"/>
         <element attributes="no_truncate=true" display="true" label="Display" max_length="240" name="display" read_only="true" read_only_option="instance_configured" type="string"/>
         <element default="dev" label="Branch" max_length="80" name="branch" type="string"/>

@@ -34,7 +34,7 @@
         <function_field>false</function_field>
         <internal_type display_value="String">string</internal_type>
         <mandatory>false</mandatory>
-        <max_length>200</max_length>
+        <max_length>240</max_length>
         <name>x_snc_deployer_repository_application_status</name>
         <next_element/>
         <primary>false</primary>

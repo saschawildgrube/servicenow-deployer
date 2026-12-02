@@ -9,8 +9,8 @@
             <choice>
                 <element inactive_on_update="false" label="NOT ready for Deployment" sequence="4" value="error"/>
                 <element inactive_on_update="false" label="Ready for Deployment" sequence="3" value="ok"/>
-                <element inactive_on_update="false" label="Previewed Branch" sequence="5" value="previewed"/>
                 <element inactive_on_update="false" label="Processing" sequence="2" value="processing"/>
+                <element inactive_on_update="false" label="Previewed Branch" sequence="5" value="previewed"/>
                 <element inactive_on_update="false" label="Reviewed Dev Branch" sequence="5" value="dev"/>
                 <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
             </choice>
@@ -19,9 +19,9 @@
         <element label="Version" max_length="10" name="version" type="string"/>
         <element choice="1" label="Mode" mandatory="true" max_length="40" name="mode" type="choice">
             <choice>
-                <element hint="Checks the given application based on the given branch and considering all dependencies and their version requirements" inactive_on_update="false" label="Preview" sequence="2" value="preview"/>
                 <element hint="Deploys the given application based on the given version branch and all dependencies based on required versions." inactive_on_update="false" label="Deployment" sequence="1" value="deployment"/>
                 <element hint="Installs the application and all dependencies from the given branch." inactive_on_update="false" label="Checkout" sequence="3" value="checkout"/>
+                <element hint="Checks the given application based on the given branch and considering all dependencies and their version requirements" inactive_on_update="false" label="Preview" sequence="2" value="preview"/>
             </choice>
         </element>
         <element label="Errors" max_length="40" name="errors" read_only="true" read_only_option="instance_configured" type="integer"/>

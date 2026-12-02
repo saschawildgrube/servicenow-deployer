@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app">
     <sys_app action="INSERT_OR_UPDATE">
         <active>true</active>
+        <application_runtime_policy/>
         <can_edit_in_studio>true</can_edit_in_studio>
         <enforce_license>log</enforce_license>
         <guided_setup_guid/>
@@ -51,8 +52,6 @@
         <x_snc_devtools_showstopper>false</x_snc_devtools_showstopper>
         <x_snc_devtools_showstopper_details/>
         <x_snc_devtools_type>cicd</x_snc_devtools_type>
-        <x_snc_wildgrubelab_test/>
-        <x_snc_wildgrubelab_test2/>
     </sys_app>
     <sys_translated_text action="delete_multiple" query="documentkey=394148f9db1c2d906a03dad1f396197a"/>
 </record_update>

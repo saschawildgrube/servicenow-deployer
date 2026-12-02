@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="a140238f83f097501ceeb410feaad3cc" label="Repository Mapping" max_length="40" name="x_snc_deployer_repository_mapping" type="collection">
-        <element label="To" mandatory="true" max_length="1024" name="to" type="url"/>
         <element label="Active" max_length="40" name="active" type="boolean"/>
         <element display="true" label="From" mandatory="true" max_length="1024" name="from" type="url"/>
+        <element label="To" mandatory="true" max_length="1024" name="to" type="url"/>
     </element>
 </database>

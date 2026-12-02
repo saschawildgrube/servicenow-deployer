@@ -6,6 +6,7 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2024-02-13 13:51:20</sys_created_on>
+            <sys_id>4f0621b3c3d8db107b53eecd2b013134</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>type</sys_name>
             <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
@@ -29,6 +30,7 @@
             <sys_created_on>2024-02-13 13:51:20</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>460068a3c37c13d052508d8dc0013100</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-13 13:51:20</sys_updated_on>
@@ -48,6 +50,7 @@
             <sys_created_on>2024-02-13 13:51:34</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>0e0068a3c37c13d052508d8dc0013101</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-13 13:51:34</sys_updated_on>
@@ -67,6 +70,7 @@
             <sys_created_on>2024-02-13 13:51:49</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>c20068a3c37c13d052508d8dc0013103</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-13 13:51:49</sys_updated_on>

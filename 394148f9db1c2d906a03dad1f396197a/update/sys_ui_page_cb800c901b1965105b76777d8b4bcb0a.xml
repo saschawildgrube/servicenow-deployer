@@ -233,10 +233,9 @@
 	<h3>1.27.0 - TODO</h3>
 	<ol>
 		<li>RAS now have a number.</li>
-		<li>The RAS dependency viewer now includes a Dependency Graph tab that visualizes dependencies and compatible versions using Mermaid.</li>
-		<li>DevTools 1.148.0 is now required for the dependency graph.</li>
 		<li>Added the config table "Repository Mapping" to map repository urls. This allows the use of replica source control systems or manage a url change of an in-house source control system.</li>
 		<li>Automated tasks for Plugin and Store App installation now also show the url pointing to the Application Manager on the target instance.</li>
+		<li>Now also showing the RAS dependency tree as a Mermaid chart.</li>
 		<li>Added function GetRepositoryMapping().</li>
 		<li>Added technical debt regarding the typo in x_snc_deployer_m2m_pipline_instance.</li>
 	</ol>
@@ -629,14 +628,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2023-02-24 10:04:44</sys_created_on>
         <sys_id>cb800c901b1965105b76777d8b4bcb0a</sys_id>
-        <sys_mod_count>390</sys_mod_count>
+        <sys_mod_count>391</sys_mod_count>
         <sys_name>manual</sys_name>
         <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
         <sys_policy/>
         <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
         <sys_update_name>sys_ui_page_cb800c901b1965105b76777d8b4bcb0a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 13:19:17</sys_updated_on>
+        <sys_updated_on>2026-12-02 13:40:42</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cb800c901b1965105b76777d8b4bcb0a</id>

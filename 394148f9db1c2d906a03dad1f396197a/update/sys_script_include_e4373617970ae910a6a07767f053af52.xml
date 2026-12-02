@@ -118,7 +118,7 @@
 				}
 				else
 				{
-					strRepoUrl = GetValue(dependencytree,'x_snc_devtools_repo_url');
+					strRepoUrl = GetStringValue(grRepoAppSatus.repo_url);
 					strVersion = GetValue(dependencytree,'version');
 					strUrlList = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=list&hide='+strHide;		
 					strUrlTree = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=tree&hide='+strHide;	
@@ -128,7 +128,11 @@
 		}
 		if (IsObject(dependencytree) == false)
 		{
-			dependencytree = GetRepoDependencyTree(strRepoUrl,strVersion);
+			dependencytree = GetRepoDependencyTree(strRepoUrl,'deployment',strVersion);
+			if (IsObject(dependencytree) == true)
+			{
+				strRepoUrl = GetStringValue(GetValue(dependencytree,'x_snc_devtools_repo_url'));
+			}
 			strUrlList = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=list&hide='+strHide;		
 			strUrlTree = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=tree&hide='+strHide;
 

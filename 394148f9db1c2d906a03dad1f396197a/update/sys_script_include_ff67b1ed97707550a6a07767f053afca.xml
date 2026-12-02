@@ -488,7 +488,11 @@
 					strBranchInfo = ' from branch "'+app.branch+'"';
 				}
 
-				var strRepoUrl = GetRepositoryMapping(GetStringValue(app.x_snc_devtools_repo_url));
+				var strRepoUrl = GetStringValue(app.x_snc_devtools_repo_url);
+				if (GetValue(app,'repository_url_mapped') !== true)
+				{
+					strRepoUrl = GetRepositoryMapping(strRepoUrl);
+				}
 				var task = MakeTask('install_import_from_source_control',app.sys_id);
 				task.short_description = 'Install application "'+app.name+'" version "'+app.version+'" on instance "'+strInstanceName+'" via "Import From Source Control"'+strBranchInfo;
 				

@@ -67,11 +67,10 @@
 	grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 	grRepoAppStatus.update();
 
-	var strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
-	var grCredential = GetCredentialForRepository(strMappedRepoUrl);
+	var grCredential = GetCredentialForRepository(strRepoUrl);
 	if (grCredential == false)
 	{
-		grRepoAppStatus.display = 'No repository credential could be identified for the repository: '+strMappedRepoUrl;
+		grRepoAppStatus.display = 'No repository credential could be identified for the repository: '+strRepoUrl;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();
@@ -79,10 +78,10 @@
 	}
 
 
-	var dependencytree = GetRepoDependencyTree(strRepoUrl,strMode,strVersionOrBranch);
+	var dependencytree = GetRepoDependencyTree(strRepoUrl,strMode,strVersionOrBranch,null,null,true);
 	if (dependencytree == false)
 	{
-		grRepoAppStatus.display = 'Failed processing '+strMappedRepoUrl+' for version '+strVersion;
+		grRepoAppStatus.display = 'Failed processing '+strRepoUrl+' for version '+strVersion;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();
@@ -91,7 +90,7 @@
 
 	if (strMode == 'preview')
 	{
-		grRepoAppStatus.display = GetValue(dependencytree,'name') + ' ' + GetValue(dependencytree,'version') + ' previewed branch "' + strBranch+ '" as of '+current.sys_created_on+' (UTC)';
+		grRepoAppStatus.display = GetValue(dependencytree,'name') + ' ' + GetValue(dependencytree,'version') + ' previewed branch "' + strBranch+ '" as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 		grRepoAppStatus.dependency_tree_json = JSON.stringify(dependencytree);
 		grRepoAppStatus.status = 'previewed';
 		grRepoAppStatus.errors = GetDependencyTreeErrorCount(dependencytree);
@@ -104,14 +103,14 @@
 	{
 		grRepoAppStatus.display =
 			GetValue(dependencytree,'name')
-			+ ' ' + strVersion + ' as of '+grRepoAppStatus.sys_created_on+' (UTC)';
+			+ ' ' + strVersion + ' as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 	}
 	else if (strMode == 'checkout')
 	{
 		grRepoAppStatus.display =
 			'Check out ' + GetValue(dependencytree,'name')
 			+ ' from "' + strBranch
-			+ '" branch(es) as of '+grRepoAppStatus.sys_created_on+' (UTC)';
+			+ '" branch(es) as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 	}
 
 	grRepoAppStatus.dependency_tree_json = JSON.stringify(dependencytree);

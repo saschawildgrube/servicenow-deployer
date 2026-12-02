@@ -22,7 +22,12 @@
 	
 	var grRepoAppStatus = new GlideRecord('x_snc_deployer_repository_application_status');
 	grRepoAppStatus.orderByDesc('sys_created_on');
-	grRepoAppStatus.addQuery('repo_url','=',strRepoUrl);
+	var strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
+	var repoQuery = grRepoAppStatus.addQuery('repo_url','=',strMappedRepoUrl);
+	if (strMappedRepoUrl != strRepoUrl)
+	{
+		repoQuery.addOrCondition('repo_url','=',strRepoUrl);
+	}
 	grRepoAppStatus.addQuery('version','=',strVersion);
 	if (bOkOnly == true)
 	{

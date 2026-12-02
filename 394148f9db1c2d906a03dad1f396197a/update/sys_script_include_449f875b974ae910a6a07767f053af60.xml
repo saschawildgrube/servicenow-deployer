@@ -9,7 +9,7 @@
         <mobile_callable>false</mobile_callable>
         <name>GetRepoDependencyTree</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[function GetRepoDependencyTree(strRepoUrl,strMode,strVersionsOrBranch,aCurrentPath,sourcecontrol)
+        <script><![CDATA[function GetRepoDependencyTree(strRepoUrl,strMode,strVersionsOrBranch,aCurrentPath,sourcecontrol,bRepositoryUrlMapped)
 {
 	var GetStringValue = x_snc_devtools.GetStringValue;
 	var GetArrayValue = x_snc_devtools.GetArrayValue;
@@ -63,7 +63,11 @@
 		sourcecontrol = new SourceControlAPI();	
 	}
 	
-	var strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
+	var strMappedRepoUrl = strRepoUrl;
+	if (bRepositoryUrlMapped !== true)
+	{
+		strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
+	}
 	var aBranches = sourcecontrol.GetBranchesFromRepo(strMappedRepoUrl);
 	if (aBranches == false)
 	{
@@ -284,11 +288,12 @@
 			}
 			else
 			{
+				strDependencyRepoUrl = GetRepositoryMapping(strDependencyRepoUrl);
 				dependency = GetRepoDependencyTree(
 					strDependencyRepoUrl,
 					strMode,
 					(strMode == 'checkout')?(strBranch):(dependencyRecord['versions']),
-					aNewCurrentPath,sourcecontrol);
+					aNewCurrentPath,sourcecontrol,true);
 				if (dependency == false)
 				{
 					dependency = {
@@ -352,11 +357,8 @@
 	
 	SetValue(aDependencies,result,'_dependencies');
 	
-	var strPackageRepoUrl = GetStringValue(GetValue(result,'x_snc_devtools_repo_url'));
-	if (strPackageRepoUrl == '')
-	{
-		SetValue(strRepoUrl,result,'x_snc_devtools_repo_url');
-	}
+	SetValue(strMappedRepoUrl,result,'x_snc_devtools_repo_url');
+	SetValue(true,result,'repository_url_mapped');
 	
 	// Capture database tables
 	var aSysDBObject = sourcecontrol.GetSysDBObjectRecordsFromRepo(strMappedRepoUrl,strIdentifiedBranch);

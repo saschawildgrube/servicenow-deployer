@@ -13,7 +13,7 @@
         <client_callable>false</client_callable>
         <collection>x_snc_deployer_repository_application_status</collection>
         <condition/>
-        <description>Assigns a number on insert and prefixes the display value for numbered records.</description>
+        <description>Maps the repository URL and assigns a number on insert. Prefixes the display value for numbered records.</description>
         <execute_function>false</execute_function>
         <filter_condition/>
         <is_rest>false</is_rest>
@@ -28,6 +28,13 @@
         <rest_variables/>
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
+
+	var strRepoUrl = current.getValue('repo_url');
+	if (current.operation() == 'insert')
+	{
+		strRepoUrl = GetRepositoryMapping(strRepoUrl);
+		current.setValue('repo_url', strRepoUrl);
+	}
 
 	var strNumber = current.getValue('number');
 	if (!strNumber && current.operation() == 'insert')
@@ -51,7 +58,7 @@
 	var strPrefix = strNumber + ' - ';
 	if (!strDisplay)
 	{
-		current.setValue('display', strNumber);
+		current.setValue('display', strRepoUrl ? strPrefix + strRepoUrl : strNumber);
 	}
 	else if (strDisplay != strNumber && strDisplay.indexOf(strPrefix) != 0)
 	{

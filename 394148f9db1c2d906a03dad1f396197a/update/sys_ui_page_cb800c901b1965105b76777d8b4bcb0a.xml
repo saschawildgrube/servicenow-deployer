@@ -92,6 +92,16 @@
 		</ul>
 	</p>	
 
+	<p><a href="/x_snc_deployer_repository_mapping_list.do" target="_blank">Repository Mappings</a>&#160;can be used to override repository application urls. This can help in the following scenarios:
+		<ul>
+			<li>The url of a self-hosted Source Control System has changed.</li>
+			<li>Repositories are migrated to a different Source Control System.</li>
+			<li>Repositories are moved into new projects within the same Source Control System.</li>
+			<li>Repositories are renamed within the Source Control System (e.g. to apply a new naming convention).</li>
+			<li>A separate Controller Instance is connected to a replica Source Control System that contains copies of original repositories - this supports high security network setups in which production instances and support tools are strictly separated from development environments and support tools.</li>
+		</ul>
+		In each of the scenarios, existing repositories that references to the original repository urls. Repository Mappings provide the means to replace parts of any given repository url with a different one - and hence support "old" urls without the need to re-baseline or updating urls within already baselined versions. 
+	</p>
 	<h3>Target Instance Features</h3>
 	<p>The "Target Instance" is an instance to which applications are to be deployed.</p>
 	<p>The Deployer app exposes the&#160;<a href="/sys_ws_definition.do?sys_id=2c6640981b1965105b76777d8b4bcb6f" target="_blank">Deployer Target API</a>&#160;to check the status of the Target Instance and to asynchronously execute the installation scripts of an application and all its dependencies in the correct order.</p>
@@ -168,6 +178,7 @@
 			docapi.RenderInstallationInstructionsRunTestSuite('cb800c901b1965105b76777d8b4bcb0e');
 		]</g2:no_escape>		
 		<li>Configure&#160;<a href="/x_snc_deployer_repository_credentials_list.do" target="_blank">Repository Credentials</a>&#160;to map credential records to one or more source control systems, groups or even individual repositories within these source control systems.</li>
+		<li>Configure&#160;<a href="/x_snc_deployer_repository_mapping_list.do" target="_blank">Repository Mapping</a>&#160;to map existing repository urls to actual repository urls - if required.</li>
 		<li>Configure&#160;<a href="/x_snc_deployer_instance_list.do" target="_blank">Target Instances</a>&#160;to enable deployments of applications to these instances.</li>
 		<li>If headless deployments shall be triggered via REST API, create a technical user and assign the x_snc_deployer.api_controller role to allow the an external system to invoke Deployer Controller REST API endpoints on the Controller Instance.</li>
 	</ol>	
@@ -233,10 +244,9 @@
 	<h3>1.27.0 - TODO</h3>
 	<ol>
 		<li>RAS now have a number.</li>
-		<li>Added the config table "Repository Mapping" to map repository urls. This allows the use of replica source control systems or manage a url change of an in-house source control system.</li>
+		<li>Added  "Repository Mappings" to map repository urls. This allows the use of replica source control systems or manage url changes of repositories for any reason.</li>
 		<li>Automated tasks for Plugin and Store App installation now also show the url pointing to the Application Manager on the target instance.</li>
 		<li>Now also showing the RAS dependency tree as a Mermaid chart.</li>
-		<li>Target status includes the available versions of requested Store Apps. Deployer selects the lowest compatible version for automatic installation or update and creates a manual task if it cannot confirm a compatible version. Target instances require Deployer 1.27.0 or later.</li>
 		<li>Added function GetRepositoryMapping().</li>
 		<li>Added technical debt regarding the typo in x_snc_deployer_m2m_pipline_instance.</li>
 	</ol>
@@ -629,14 +639,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2023-02-24 10:04:44</sys_created_on>
         <sys_id>cb800c901b1965105b76777d8b4bcb0a</sys_id>
-        <sys_mod_count>391</sys_mod_count>
+        <sys_mod_count>393</sys_mod_count>
         <sys_name>manual</sys_name>
         <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
         <sys_policy/>
         <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
         <sys_update_name>sys_ui_page_cb800c901b1965105b76777d8b4bcb0a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 13:40:42</sys_updated_on>
+        <sys_updated_on>2026-12-02 17:12:26</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cb800c901b1965105b76777d8b4bcb0a</id>

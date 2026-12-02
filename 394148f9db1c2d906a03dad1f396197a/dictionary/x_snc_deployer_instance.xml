@@ -5,9 +5,9 @@
         <element label="Url" mandatory="true" max_length="1024" name="url" type="url"/>
         <element choice="1" label="Type" max_length="40" name="type" type="choice">
             <choice>
+                <element inactive_on_update="false" label="PROD" sequence="3" value="prod"/>
                 <element inactive_on_update="false" label="TEST" sequence="2" value="test"/>
                 <element inactive_on_update="false" label="DEV" sequence="1" value="dev"/>
-                <element inactive_on_update="false" label="PROD" sequence="3" value="prod"/>
             </choice>
         </element>
         <element display="true" label="Name" mandatory="true" max_length="40" name="name" type="string"/>
@@ -17,9 +17,9 @@
         <element label="Post-Deployment Activities Instructions" max_length="2000" name="post_deployment_activities_instructions" type="string"/>
         <element choice="1" label="Data Deletion Policy" mandatory="true" max_length="40" name="data_deletion_policy" type="choice">
             <choice>
+                <element inactive_on_update="false" label="Confirm" sequence="2" value="confirm"/>
                 <element inactive_on_update="false" label="Deny" sequence="1" value="deny"/>
                 <element inactive_on_update="false" label="Warn" sequence="3" value="warn"/>
-                <element inactive_on_update="false" label="Confirm" sequence="2" value="confirm"/>
             </choice>
         </element>
         <element label="&quot;Platform&quot; Application Scope" max_length="40" name="platform_app_scope" type="string"/>

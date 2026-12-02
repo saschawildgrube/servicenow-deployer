@@ -5,9 +5,9 @@
         <element label="Url" mandatory="true" max_length="1024" name="url" type="url"/>
         <element choice="1" label="Type" max_length="40" name="type" type="choice">
             <choice>
-                <element inactive_on_update="false" label="PROD" sequence="3" value="prod"/>
                 <element inactive_on_update="false" label="TEST" sequence="2" value="test"/>
                 <element inactive_on_update="false" label="DEV" sequence="1" value="dev"/>
+                <element inactive_on_update="false" label="PROD" sequence="3" value="prod"/>
             </choice>
         </element>
         <element display="true" label="Name" mandatory="true" max_length="40" name="name" type="string"/>

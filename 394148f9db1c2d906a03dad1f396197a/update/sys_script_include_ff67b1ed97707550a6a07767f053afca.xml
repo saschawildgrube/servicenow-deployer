@@ -488,19 +488,20 @@
 					strBranchInfo = ' from branch "'+app.branch+'"';
 				}
 
+				var strRepoUrl = GetRepositoryMapping(GetStringValue(app.x_snc_devtools_repo_url));
 				var task = MakeTask('install_import_from_source_control',app.sys_id);
 				task.short_description = 'Install application "'+app.name+'" version "'+app.version+'" on instance "'+strInstanceName+'" via "Import From Source Control"'+strBranchInfo;
 				
 				if (task.execution == 'automatic')
 				{
-					var credential = TargetInstanceGetCredential(instance,app.x_snc_devtools_repo_url);
+					var credential = TargetInstanceGetCredential(instance,strRepoUrl);
 					if (credential == false)
 					{
 						task.execution = 'manual';
 					}
 					else
 					{
-						task.repo_url = app.x_snc_devtools_repo_url;
+						task.repo_url = strRepoUrl;
 						task.branch = app.branch;
 						task.credential = credential.credential;
 						task.mid_server = credential.mid_server;
@@ -513,7 +514,7 @@
 						'1. Navigate to the instance: '+strInstanceUrl+'\n'
 						+'2. Navigate to Studio\n'
 						+'3. Select "Import from Source Control"\n'
-						+'4. Enter as Repository URL: '+app.x_snc_devtools_repo_url+'\n'
+						+'4. Enter as Repository URL: '+strRepoUrl+'\n'
 						+'5. Select credential\n'
 						+'6. Enter as branch: "'+app.branch+'"\n'
 						+'7. Select MID server if required\n'

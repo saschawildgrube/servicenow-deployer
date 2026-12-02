@@ -63,7 +63,8 @@
 		sourcecontrol = new SourceControlAPI();	
 	}
 	
-	var aBranches = sourcecontrol.GetBranchesFromRepo(strRepoUrl);
+	var strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
+	var aBranches = sourcecontrol.GetBranchesFromRepo(strMappedRepoUrl);
 	if (aBranches == false)
 	{
 		return false;
@@ -180,7 +181,7 @@
 		bStrict = true;
 	}
 
-	var result = GetPackageRecordFromRepoByVersions(strRepoUrl,aVersions,bStrict);
+	var result = GetPackageRecordFromRepoByVersions(strMappedRepoUrl,aVersions,bStrict);
 	if (result == false)
 	{
 		return false;
@@ -200,7 +201,7 @@
 	
 	var strVersion = strVersions;
 	
-	var aDependencyRecords = sourcecontrol.GetDependencyRecordsFromRepo(strRepoUrl,strIdentifiedBranch);
+	var aDependencyRecords = sourcecontrol.GetDependencyRecordsFromRepo(strMappedRepoUrl,strIdentifiedBranch);
 	
 	for (var nDependency = 0; nDependency < aDependencyRecords.length; nDependency++)
 	{
@@ -358,11 +359,11 @@
 	}
 	
 	// Capture database tables
-	var aSysDBObject = sourcecontrol.GetSysDBObjectRecordsFromRepo(strRepoUrl,strIdentifiedBranch);
+	var aSysDBObject = sourcecontrol.GetSysDBObjectRecordsFromRepo(strMappedRepoUrl,strIdentifiedBranch);
 	SetValue(aSysDBObject,result,'_sys_db_object');
 	
 	// Capture database columns
-	var aSysDictionary = sourcecontrol.GetSysDictionaryRecordsFromRepo(strRepoUrl,strIdentifiedBranch);
+	var aSysDictionary = sourcecontrol.GetSysDictionaryRecordsFromRepo(strMappedRepoUrl,strIdentifiedBranch);
 	SetValue(aSysDictionary,result,'_sys_dictionary');
 	
 	return result;

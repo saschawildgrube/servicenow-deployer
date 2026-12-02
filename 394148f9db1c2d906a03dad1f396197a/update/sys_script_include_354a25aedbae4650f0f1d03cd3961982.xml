@@ -67,10 +67,11 @@
 	grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 	grRepoAppStatus.update();
 
-	var grCredential = GetCredentialForRepository(strRepoUrl);
+	var strMappedRepoUrl = GetRepositoryMapping(strRepoUrl);
+	var grCredential = GetCredentialForRepository(strMappedRepoUrl);
 	if (grCredential == false)
 	{
-		grRepoAppStatus.display = 'No repository credential could be identified for the repository: '+strRepoUrl;
+		grRepoAppStatus.display = 'No repository credential could be identified for the repository: '+strMappedRepoUrl;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();
@@ -81,7 +82,7 @@
 	var dependencytree = GetRepoDependencyTree(strRepoUrl,strMode,strVersionOrBranch);
 	if (dependencytree == false)
 	{
-		grRepoAppStatus.display = 'Failed processing '+strRepoUrl+' for version '+strVersion;
+		grRepoAppStatus.display = 'Failed processing '+strMappedRepoUrl+' for version '+strVersion;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();

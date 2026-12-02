@@ -7,11 +7,11 @@
         <element default="dev" label="Branch" max_length="80" name="branch" type="string"/>
         <element choice="1" default="draft" label="Status" max_length="40" name="status" read_only="true" read_only_option="instance_configured" type="choice">
             <choice>
-                <element inactive_on_update="false" label="NOT ready for Deployment" sequence="4" value="error"/>
-                <element inactive_on_update="false" label="Ready for Deployment" sequence="3" value="ok"/>
                 <element inactive_on_update="false" label="Previewed Branch" sequence="5" value="previewed"/>
-                <element inactive_on_update="false" label="Processing" sequence="2" value="processing"/>
                 <element inactive_on_update="false" label="Reviewed Dev Branch" sequence="5" value="dev"/>
+                <element inactive_on_update="false" label="Ready for Deployment" sequence="3" value="ok"/>
+                <element inactive_on_update="false" label="NOT ready for Deployment" sequence="4" value="error"/>
+                <element inactive_on_update="false" label="Processing" sequence="2" value="processing"/>
                 <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
             </choice>
         </element>

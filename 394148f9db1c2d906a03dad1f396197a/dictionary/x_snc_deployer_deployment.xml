@@ -6,8 +6,8 @@
         <element label="Log" max_length="10000" name="log" read_only="true" read_only_option="instance_configured" type="string"/>
         <element choice="3" default="automatic" label="Preferred Execution" max_length="40" name="execution" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Automatic" sequence="1" value="automatic"/>
                 <element inactive_on_update="false" label="Manual" sequence="1" value="manual"/>
+                <element inactive_on_update="false" label="Automatic" sequence="1" value="automatic"/>
             </choice>
         </element>
         <element label="Status" max_length="200" name="status" read_only="true" read_only_option="instance_configured" type="string"/>

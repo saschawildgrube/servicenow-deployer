@@ -11,6 +11,7 @@
         <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[function GetStatus(aWhiteListPlugins, aWhiteListStoreApps,vWhiteListApps)
 {
+	var GetKeys = x_snc_devtools.GetKeys;
 	var GetArrayValue = x_snc_devtools.GetArrayValue;
 	var GetValue = x_snc_devtools.GetValue;
 	var IsValidSysId = x_snc_devtools.IsValidSysId;
@@ -76,7 +77,7 @@
 		storeAppsById[strAppId] = storeApp;
 	}
 
-	var aSourceAppIds = Object.keys(storeAppsById);
+	var aSourceAppIds = GetKeys(storeAppsById);
 	if (aSourceAppIds.length > 0)
 	{
 		var grVersion = new GlideRecord('sys_app_version');

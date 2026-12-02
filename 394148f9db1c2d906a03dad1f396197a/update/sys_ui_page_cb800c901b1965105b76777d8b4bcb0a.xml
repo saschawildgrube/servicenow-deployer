@@ -233,6 +233,8 @@
 	<h3>1.27.0 - TODO</h3>
 	<ol>
 		<li>RAS now have a number.</li>
+		<li>The RAS dependency viewer now includes a Dependency Graph tab that visualizes dependencies and compatible versions using Mermaid.</li>
+		<li>DevTools 1.148.0 is now required for the dependency graph.</li>
 		<li>Added the config table "Repository Mapping" to map repository urls. This allows the use of replica source control systems or manage a url change of an in-house source control system.</li>
 		<li>Automated tasks for Plugin and Store App installation now also show the url pointing to the Application Manager on the target instance.</li>
 		<li>Added function GetRepositoryMapping().</li>

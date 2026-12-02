@@ -101,8 +101,7 @@
 
 		// Ad-hoc or canned?
 		
-		var strUrlList = '';
-		var strUrlTree = '';
+		var strViewerUrl = '';
 		
 		var dependencytree = null;
 		if (IsValidSysId(strRepoAppStatusSysId) == true)
@@ -120,8 +119,7 @@
 				{
 					strRepoUrl = GetStringValue(grRepoAppSatus.repo_url);
 					strVersion = GetValue(dependencytree,'version');
-					strUrlList = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=list&hide='+strHide;		
-					strUrlTree = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=tree&hide='+strHide;	
+					strViewerUrl = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=';
 					
 				}
 			}
@@ -133,8 +131,7 @@
 			{
 				strRepoUrl = GetStringValue(GetValue(dependencytree,'x_snc_devtools_repo_url'));
 			}
-			strUrlList = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=list&hide='+strHide;		
-			strUrlTree = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=tree&hide='+strHide;
+			strViewerUrl = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=';
 
 		}
 		
@@ -182,12 +179,17 @@
 				{
 					id: 'list',
 					text: 'Dependency List',
-					url: strUrlList
+					url: strViewerUrl+'list&hide='+strHide
 				},
 				{
 					id: 'tree',
 					text: 'Dependency Tree',
-					url: strUrlTree
+					url: strViewerUrl+'tree&hide='+strHide
+				},
+				{
+					id: 'graph',
+					text: 'Dependency Graph',
+					url: strViewerUrl+'graph&hide='+strHide
 				},
 			],
 			strMode);

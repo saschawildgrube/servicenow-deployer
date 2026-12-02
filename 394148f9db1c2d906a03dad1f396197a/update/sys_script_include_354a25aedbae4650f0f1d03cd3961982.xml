@@ -27,13 +27,8 @@
 	var strMode = GetStringValue(grRepoAppStatus.mode);
 	var strVersion = GetStringValue(grRepoAppStatus.version);
 	var strBranch = GetStringValue(grRepoAppStatus.branch);
-	var strRepoUrl = GetStringValue(grRepoAppStatus.repo_url);
-	var strCurrentStatus = grRepoAppStatus.getValue('status');
-	if (!strCurrentStatus || strCurrentStatus == 'draft')
-	{
-		strRepoUrl = GetRepositoryMapping(strRepoUrl);
-		grRepoAppStatus.setValue('repo_url', strRepoUrl);
-	}
+	var strRepoUrl = GetRepositoryMapping(GetStringValue(grRepoAppStatus.repo_url));
+	grRepoAppStatus.setValue('repo_url', strRepoUrl);
 
 	var strNumber = grRepoAppStatus.getValue('number');
 	if (!strNumber)

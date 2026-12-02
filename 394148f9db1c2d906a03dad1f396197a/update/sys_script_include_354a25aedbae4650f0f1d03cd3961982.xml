@@ -28,6 +28,26 @@
 	var strVersion = GetStringValue(grRepoAppStatus.version);
 	var strBranch = GetStringValue(grRepoAppStatus.branch);
 	var strRepoUrl = GetStringValue(grRepoAppStatus.repo_url);
+	var strCurrentStatus = grRepoAppStatus.getValue('status');
+	if (!strCurrentStatus || strCurrentStatus == 'draft')
+	{
+		strRepoUrl = GetRepositoryMapping(strRepoUrl);
+		grRepoAppStatus.setValue('repo_url', strRepoUrl);
+	}
+
+	var strNumber = grRepoAppStatus.getValue('number');
+	if (!strNumber)
+	{
+		// Scripted inserts may use initialize(), which does not load defaults.
+		var grDefaults = new GlideRecord(grRepoAppStatus.getTableName());
+		grDefaults.newRecord();
+		strNumber = grDefaults.getValue('number');
+		if (strNumber)
+		{
+			grRepoAppStatus.setValue('number', strNumber);
+		}
+	}
+	var strDisplayPrefix = strNumber ? strNumber + ' - ' : '';
 
 
 	stopwatch.Start();
@@ -52,7 +72,7 @@
 	}
 	else
 	{
-		grRepoAppStatus.display = 'Failed processing '+strRepoUrl+' in unsupported mode "'+strMode+'"!';
+		grRepoAppStatus.display = strDisplayPrefix + 'Failed processing '+strRepoUrl+' in unsupported mode "'+strMode+'"!';
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();		
@@ -60,7 +80,7 @@
 	}
 
 
-	grRepoAppStatus.display = 'Processing '+strRepoUrl+' (version or branch "'+strVersionOrBranch+'") in '+strMode+ ' mode';
+	grRepoAppStatus.display = strDisplayPrefix + 'Processing '+strRepoUrl+' (version or branch "'+strVersionOrBranch+'") in '+strMode+ ' mode';
 	grRepoAppStatus.status = 'processing';
 	grRepoAppStatus.errors = 0;
 	grRepoAppStatus.dependency_tree_json = '';
@@ -70,7 +90,7 @@
 	var grCredential = GetCredentialForRepository(strRepoUrl);
 	if (grCredential == false)
 	{
-		grRepoAppStatus.display = 'No repository credential could be identified for the repository: '+strRepoUrl;
+		grRepoAppStatus.display = strDisplayPrefix + 'No repository credential could be identified for the repository: '+strRepoUrl;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();
@@ -81,7 +101,7 @@
 	var dependencytree = GetRepoDependencyTree(strRepoUrl,strMode,strVersionOrBranch,null,null,true);
 	if (dependencytree == false)
 	{
-		grRepoAppStatus.display = 'Failed processing '+strRepoUrl+' for version '+strVersion;
+		grRepoAppStatus.display = strDisplayPrefix + 'Failed processing '+strRepoUrl+' for version '+strVersion;
 		grRepoAppStatus.status = 'error';
 		grRepoAppStatus.runtime_ms = stopwatch.GetTotalMilliSeconds();
 		grRepoAppStatus.update();
@@ -90,7 +110,7 @@
 
 	if (strMode == 'preview')
 	{
-		grRepoAppStatus.display = GetValue(dependencytree,'name') + ' ' + GetValue(dependencytree,'version') + ' previewed branch "' + strBranch+ '" as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
+		grRepoAppStatus.display = strDisplayPrefix + GetValue(dependencytree,'name') + ' ' + GetValue(dependencytree,'version') + ' previewed branch "' + strBranch+ '" as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 		grRepoAppStatus.dependency_tree_json = JSON.stringify(dependencytree);
 		grRepoAppStatus.status = 'previewed';
 		grRepoAppStatus.errors = GetDependencyTreeErrorCount(dependencytree);
@@ -101,14 +121,14 @@
 	
 	if (strMode == 'deployment')
 	{
-		grRepoAppStatus.display =
-			GetValue(dependencytree,'name')
+		grRepoAppStatus.display = strDisplayPrefix
+			+ GetValue(dependencytree,'name')
 			+ ' ' + strVersion + ' as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 	}
 	else if (strMode == 'checkout')
 	{
-		grRepoAppStatus.display =
-			'Check out ' + GetValue(dependencytree,'name')
+		grRepoAppStatus.display = strDisplayPrefix
+			+ 'Check out ' + GetValue(dependencytree,'name')
 			+ ' from "' + strBranch
 			+ '" branch(es) as of '+grRepoAppStatus.sys_created_on+' (UTC) - '+strRepoUrl;
 	}

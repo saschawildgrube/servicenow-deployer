@@ -149,7 +149,7 @@
 		{
 			aPluginWhitelist.push(package.source);
 		}
-		if (package.package_class == 'sys_store_app')
+		if (package.package_class == 'sys_store_app' || package.sys_class_name == 'sys_store_app')
 		{
 			aStoreAppWhitelist.push(package.sys_id);
 		}
@@ -159,6 +159,7 @@
 	var aAppsOnTarget = [];
 	var aPluginsOnTarget = [];
 	var aStoreAppsOnTarget = [];
+	var storeAppVersions = {};
 
 	if (bTest == false)
 	{
@@ -173,6 +174,7 @@
 		aAppsOnTarget = GetArrayValue(GetValue(target_status,'apps'));
 		aPluginsOnTarget = GetArrayValue(GetValue(target_status,'plugins'));
 		aStoreAppsOnTarget = GetArrayValue(GetValue(target_status,'store_apps'));
+		storeAppVersions = GetValue(target_status,'store_app_versions');
 		
 	}
 	else
@@ -384,74 +386,86 @@
 		var strClassName = GetStringValue(package.sys_class_name);
 		var strPackageClass = GetStringValue(package.package_class);
 		var strDependencyStatus = GetStringValue(package.dependency_status);
-		if (	(strClassName == 'sys_store_app' || strPackageClass == 'sys_store_app')
-				&&
-				strDependencyStatus != 'out_of_scope')
+		if ((strClassName != 'sys_store_app' && strPackageClass != 'sys_store_app')
+			|| strDependencyStatus == 'out_of_scope')
 		{
-			// Check if the Store App already exists on the target instance:
-			var storeAppOnTargetFound = null;
-			for (var nStoreAppOnTarget = 0; nStoreAppOnTarget < aStoreAppsOnTarget.length; nStoreAppOnTarget++)
-			{
-				var storeAppOnTarget = aStoreAppsOnTarget[nStoreAppOnTarget];
-				if (storeAppOnTarget.sys_id == package.sys_id)
-				{
-					storeAppOnTargetFound = storeAppOnTarget;
-					break;
-				}
-			}
+			continue;
+		}
 
-		
-			if (storeAppOnTargetFound == null)
+		var strInstalledVersion = '';
+		for (var nStoreApp = 0; nStoreApp < aStoreAppsOnTarget.length; nStoreApp++)
+		{
+			var storeAppOnTarget = aStoreAppsOnTarget[nStoreApp];
+			if (storeAppOnTarget.sys_id == package.sys_id)
 			{
-				var task = MakeTask('store_app_install',package.sys_id);
-				task.short_description =
-					'Install Store App "'+package.name+'" '
-					+RenderCompatibleVersions(package.compatible_versions)
-					+' on instance "'+strInstanceName+'".';
-				task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
-				task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
-
-				if (task.execution == 'manual')
-				{
-					// Manual instructions
-					task.description =
-						'1. Navigate to the instance: '+strInstanceUrl+'\n'
-						+'2. Navigate to "Plugins"\n'
-						+'3. Under "Search your licensed applications and plugins" enter: "'+package.name+'"\n'
-						+'4. In the "Available for you" tab select: "'+package.name+'"\n'
-						+'5. Select "Install"\n'
-						+'6. Select a compatible version\n'
-						+'7. Wait for the update to complete\n'
-						+strAdditionalStepsForPluginsAndStoreApps;
-				}
-				aTasks.push(task);
-			}
-			else
-			{
-				if (IsVersionCompatible(storeAppOnTargetFound.version,package.compatible_versions) == false)
-				{
-					var task = MakeTask('store_app_update',package.sys_id);
-					task.short_description = 'Update Store App "'+package.name+'" to version '+RenderCompatibleVersions(package.compatible_versions)+' on instance "'+strInstanceName+'".';
-					task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
-					task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
-
-					if (task.execution == 'manual')
-					{
-						// Manual instructions
-						task.description =
-							'1. Navigate to the instance: '+strInstanceUrl+'\n'
-							+'2. Navigate to "Plugins"\n'
-							+'3. Under "Search your licensed applications and plugins" enter: "'+package.name+'"\n'
-							+'4. In the "Installed" tab select: "'+package.name+'"\n'
-							+'5. Select "Update"\n'
-							+'6. Select a compatible version\n'
-							+'7. Wait for the update to complete\n'
-							+strAdditionalStepsForPluginsAndStoreApps;
-					}
-					aTasks.push(task);
-				}
+				strInstalledVersion = GetStringValue(storeAppOnTarget.version);
+				break;
 			}
 		}
+
+		if (IsVersionCompatible(strInstalledVersion,package.compatible_versions) == true)
+		{
+			continue;
+		}
+
+		var strAction = 'store_app_install';
+		var strVerb = 'Install';
+		var strTab = 'Available for you';
+		if (strInstalledVersion != '')
+		{
+			strAction = 'store_app_update';
+			strVerb = 'Update';
+			strTab = 'Installed';
+		}
+
+		var task = MakeTask(strAction,package.sys_id);
+		task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
+		var strTargetVersion = '';
+		var strManualReason = '';
+		if (task.execution == 'automatic')
+		{
+			var aAvailableVersions = GetArrayValue(GetValue(storeAppVersions,package.sys_id));
+			for (var nVersion = 0; nVersion < aAvailableVersions.length; nVersion++)
+			{
+				var strVersion = GetStringValue(aAvailableVersions[nVersion]);
+				if (IsVersionCompatible(strVersion,package.compatible_versions) == false
+					|| (strInstalledVersion != '' && CompareVersion(strVersion,strInstalledVersion) <= 0))
+				{
+					continue;
+				}
+				if (strTargetVersion == '' || CompareVersion(strVersion,strTargetVersion) < 0)
+				{
+					strTargetVersion = strVersion;
+				}
+			}
+			if (strTargetVersion == '')
+			{
+				task.execution = 'manual';
+				strManualReason = 'No compatible Store App version was confirmed on the target instance.\n\n';
+			}
+		}
+
+		var strTaskPrefix = strVerb + ' Store App "' + package.name + '" to version ';
+		var strTaskSuffix = ' on instance "' + strInstanceName + '".';
+		if (task.execution == 'automatic')
+		{
+			task.version = strTargetVersion;
+			task.short_description = strTaskPrefix + strTargetVersion + strTaskSuffix;
+		}
+		else
+		{
+			task.short_description = strTaskPrefix + RenderCompatibleVersions(package.compatible_versions) + strTaskSuffix;
+			task.description = strManualReason
+				+ '1. Navigate to the instance: '+strInstanceUrl+'\n'
+				+ '2. Navigate to "Plugins"\n'
+				+ '3. Under "Search your licensed applications and plugins" enter: "'+package.name+'"\n'
+				+ '4. In the "'+strTab+'" tab select: "'+package.name+'"\n'
+				+ '5. Select "'+strVerb+'"\n'
+				+ '6. Select a compatible version\n'
+				+ '7. Wait for the operation to complete\n'
+				+ strAdditionalStepsForPluginsAndStoreApps;
+		}
+		aTasks.push(task);
 	}
 
 	// Install or update applications

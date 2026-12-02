@@ -11,6 +11,10 @@
         <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[function GetStatus(aWhiteListPlugins, aWhiteListStoreApps,vWhiteListApps)
 {
+	var GetArrayValue = x_snc_devtools.GetArrayValue;
+	var GetValue = x_snc_devtools.GetValue;
+	var IsValidSysId = x_snc_devtools.IsValidSysId;
+	var IsValidVersion = x_snc_devtools.IsValidVersion;
 	var GetStringValue = x_snc_devtools.GetStringValue;
 	var GetAppRecord = x_snc_devtools.GetAppRecord;
 	var GetInstanceInfo = x_snc_devtools.GetInstanceInfo;
@@ -53,9 +57,42 @@
 	{
 		status.store_apps = [];
 	}
-	
+	// Include explicitly requested IDs even when the target has no Store app record.
+	var aStoreAppIds = GetArrayValue(aWhiteListStoreApps);
+	var storeAppVersions = {};
+	for (var nApp = 0; nApp < aStoreAppIds.length; nApp++)
+	{
+		var strAppId = GetStringValue(aStoreAppIds[nApp]);
+		if (IsValidSysId(strAppId) == true)
+		{
+			storeAppVersions[strAppId] = [];
+		}
+	}
+	for (var nApp = 0; nApp < status.store_apps.length; nApp++)
+	{
+		var strAppId = GetStringValue(GetValue(status.store_apps,nApp,'sys_id'));
+		storeAppVersions[strAppId] = [];
+	}
 
-	
+	var aSourceAppIds = Object.keys(storeAppVersions);
+	if (aSourceAppIds.length > 0)
+	{
+		var grVersion = new GlideRecord('sys_app_version');
+		grVersion.addQuery('source_app_id','IN',aSourceAppIds.join(','));
+		grVersion.query();
+		while (grVersion.next())
+		{
+			var strAppId = grVersion.getValue('source_app_id');
+			var strVersion = grVersion.getValue('version');
+			if (IsValidVersion(strVersion) == true)
+			{
+				var aVersions = storeAppVersions[strAppId];
+				aVersions.push(strVersion);
+			}
+		}
+	}
+	status.store_app_versions = storeAppVersions;
+
 	return status;
 }]]></script>
         <sys_class_name>sys_script_include</sys_class_name>

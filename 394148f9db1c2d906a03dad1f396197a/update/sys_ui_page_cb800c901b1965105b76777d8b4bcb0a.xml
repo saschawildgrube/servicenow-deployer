@@ -236,6 +236,7 @@
 		<li>Added the config table "Repository Mapping" to map repository urls. This allows the use of replica source control systems or manage a url change of an in-house source control system.</li>
 		<li>Automated tasks for Plugin and Store App installation now also show the url pointing to the Application Manager on the target instance.</li>
 		<li>Now also showing the RAS dependency tree as a Mermaid chart.</li>
+		<li>Target status includes the available versions of requested Store Apps. Deployer selects the lowest compatible version for automatic installation or update and creates a manual task if it cannot confirm a compatible version. Target instances require Deployer 1.27.0 or later.</li>
 		<li>Added function GetRepositoryMapping().</li>
 		<li>Added technical debt regarding the typo in x_snc_deployer_m2m_pipline_instance.</li>
 	</ol>

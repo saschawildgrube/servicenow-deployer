@@ -333,7 +333,8 @@
 					+RenderCompatibleVersions(package.compatible_versions)
 					+' on instance "'+strInstanceName+'".';
 				task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
-				
+				task.start_url = strInstanceUrl + GetAppManagerPath(package.source);
+
 				if (task.execution == 'manual')
 				{
 					// Manual instructions
@@ -345,7 +346,6 @@
 						+'5. Select "Install"\n'
 						+'6. Wait for the installation to complete\n'
 						+strAdditionalStepsForPluginsAndStoreApps;
-					task.start_url = strInstanceUrl + GetAppManagerPath(package.source);
 				}
 				
 				aTasks.push(task);
@@ -357,6 +357,7 @@
 					var task = MakeTask('plugin_update',package.source);
 					task.short_description = 'Update Plugin "'+package.name+'" to version '+RenderCompatibleVersions(package.compatible_versions)+' on instance "'+strInstanceName+'".';
 					task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
+					task.start_url = strInstanceUrl + GetAppManagerPath(package.source);
 
 					if (task.execution == 'manual')
 					{
@@ -369,7 +370,6 @@
 							+'5. Select "Update"\n'
 							+'6. Wait for the update to complete\n'
 							+strAdditionalStepsForPluginsAndStoreApps;
-						task.start_url = strInstanceUrl + GetAppManagerPath(package.source);
 					}
 					aTasks.push(task);			
 				}
@@ -409,6 +409,7 @@
 					+RenderCompatibleVersions(package.compatible_versions)
 					+' on instance "'+strInstanceName+'".';
 				task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
+				task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
 
 				if (task.execution == 'manual')
 				{
@@ -422,7 +423,6 @@
 						+'6. Select a compatible version\n'
 						+'7. Wait for the update to complete\n'
 						+strAdditionalStepsForPluginsAndStoreApps;
-					task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
 				}
 				aTasks.push(task);
 			}
@@ -433,6 +433,7 @@
 					var task = MakeTask('store_app_update',package.sys_id);
 					task.short_description = 'Update Store App "'+package.name+'" to version '+RenderCompatibleVersions(package.compatible_versions)+' on instance "'+strInstanceName+'".';
 					task.version = GetLatestVersion(GetStringValue(package.compatible_versions));
+					task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
 
 					if (task.execution == 'manual')
 					{
@@ -446,7 +447,6 @@
 							+'6. Select a compatible version\n'
 							+'7. Wait for the update to complete\n'
 							+strAdditionalStepsForPluginsAndStoreApps;
-						task.start_url = strInstanceUrl + GetAppManagerPath(package.sys_id);
 					}
 					aTasks.push(task);
 				}
@@ -716,14 +716,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2023-08-21 15:44:39</sys_created_on>
         <sys_id>ff67b1ed97707550a6a07767f053afca</sys_id>
-        <sys_mod_count>182</sys_mod_count>
+        <sys_mod_count>183</sys_mod_count>
         <sys_name>GetDeploymentTasks</sys_name>
         <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
         <sys_policy/>
         <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
         <sys_update_name>sys_script_include_ff67b1ed97707550a6a07767f053afca</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-09-16 15:28:57</sys_updated_on>
+        <sys_updated_on>2026-12-02 13:09:14</sys_updated_on>
         <x_snc_devtools_sys_ui_script/>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">

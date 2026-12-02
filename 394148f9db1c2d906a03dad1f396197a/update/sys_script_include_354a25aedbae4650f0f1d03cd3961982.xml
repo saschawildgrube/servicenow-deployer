@@ -28,10 +28,16 @@
 	var strVersion = GetStringValue(grRepoAppStatus.version);
 	var strBranch = GetStringValue(grRepoAppStatus.branch);
 	var strRepoUrl = GetRepositoryMapping(GetStringValue(grRepoAppStatus.repo_url));
-	grRepoAppStatus.setValue('repo_url', strRepoUrl);
+	
+	stopwatch.Start();
 
-	var strNumber = grRepoAppStatus.getValue('number');
-	if (!strNumber)
+	// This is to make sure the timing for the first reload of the form works
+	Sleep(4);
+	// Can be removed once creating a RAS is a lengthy operation
+
+	grRepoAppStatus.setValue('repo_url', strRepoUrl);
+	var strNumber = GetStringValue(grRepoAppStatus.getValue('number'));
+	if (strNumber == '')
 	{
 		// Scripted inserts may use initialize(), which does not load defaults.
 		var grDefaults = new GlideRecord(grRepoAppStatus.getTableName());
@@ -43,13 +49,7 @@
 		}
 	}
 	var strDisplayPrefix = strNumber ? strNumber + ' - ' : '';
-
-
-	stopwatch.Start();
-
-	// This is to make sure the timing for the first reload of the form works
-	Sleep(3);
-	// Can be removed once creating a RAS is a lengthy operation
+	grRepoAppStatus.update();
 
 
 	var strVersionOrBranch = '';
@@ -151,14 +151,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2024-06-05 13:17:15</sys_created_on>
         <sys_id>354a25aedbae4650f0f1d03cd3961982</sys_id>
-        <sys_mod_count>19</sys_mod_count>
+        <sys_mod_count>20</sys_mod_count>
         <sys_name>ExecuteRepositoryApplicationStatus</sys_name>
         <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
         <sys_policy/>
         <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
         <sys_update_name>sys_script_include_354a25aedbae4650f0f1d03cd3961982</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-09-15 13:56:13</sys_updated_on>
+        <sys_updated_on>2026-12-02 12:26:38</sys_updated_on>
         <x_snc_devtools_sys_ui_script/>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">

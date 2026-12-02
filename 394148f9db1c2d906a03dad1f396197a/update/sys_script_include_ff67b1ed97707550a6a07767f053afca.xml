@@ -159,7 +159,6 @@
 	var aAppsOnTarget = [];
 	var aPluginsOnTarget = [];
 	var aStoreAppsOnTarget = [];
-	var storeAppVersions = {};
 
 	if (bTest == false)
 	{
@@ -174,7 +173,6 @@
 		aAppsOnTarget = GetArrayValue(GetValue(target_status,'apps'));
 		aPluginsOnTarget = GetArrayValue(GetValue(target_status,'plugins'));
 		aStoreAppsOnTarget = GetArrayValue(GetValue(target_status,'store_apps'));
-		storeAppVersions = GetValue(target_status,'store_app_versions');
 		
 	}
 	else
@@ -393,12 +391,14 @@
 		}
 
 		var strInstalledVersion = '';
+		var aAvailableVersions = [];
 		for (var nStoreApp = 0; nStoreApp < aStoreAppsOnTarget.length; nStoreApp++)
 		{
 			var storeAppOnTarget = aStoreAppsOnTarget[nStoreApp];
 			if (storeAppOnTarget.sys_id == package.sys_id)
 			{
 				strInstalledVersion = GetStringValue(storeAppOnTarget.version);
+				aAvailableVersions = GetArrayValue(storeAppOnTarget._store_app_versions);
 				break;
 			}
 		}
@@ -424,7 +424,6 @@
 		var strManualReason = '';
 		if (task.execution == 'automatic')
 		{
-			var aAvailableVersions = GetArrayValue(GetValue(storeAppVersions,package.sys_id));
 			for (var nVersion = 0; nVersion < aAvailableVersions.length; nVersion++)
 			{
 				var strVersion = GetStringValue(aAvailableVersions[nVersion]);

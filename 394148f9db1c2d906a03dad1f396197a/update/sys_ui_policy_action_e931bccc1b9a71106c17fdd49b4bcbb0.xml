@@ -24,5 +24,4 @@
         <value_action/>
         <visible>ignore</visible>
     </sys_ui_policy_action>
-    <sys_translated_text action="delete_multiple" query="documentkey=e931bccc1b9a71106c17fdd49b4bcbb0"/>
 </record_update>

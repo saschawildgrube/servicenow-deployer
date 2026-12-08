@@ -126,7 +126,7 @@
 	<ul>
 		<g2:no_escape>$[
 			docapi.RenderSystemRequirements(
-				'Zurich,Australia',
+				'Australia,Brazil',
 				true,
 				AppGetDependencies());
 		]</g2:no_escape>	
@@ -243,12 +243,15 @@
 
 	<h3>1.27.0 - TODO</h3>
 	<ol>
-		<li>RAS now have a number.</li>
+		<li>Zurich is no longer actively supported.</li>
+		<li>Deployer is fully tested with Brazil.</li>
 		<li>Added  "Repository Mappings" to map repository urls. This allows the use of replica source control systems or manage url changes of repositories for any reason.</li>
+		<li>RAS now have a number.</li>
 		<li>Automated tasks for Plugin and Store App installation now also show the url pointing to the Application Manager on the target instance.</li>
 		<li>Now also showing the RAS dependency tree as a Mermaid chart.</li>
 		<li>Added function GetRepositoryMapping().</li>
 		<li>Added technical debt regarding the typo in x_snc_deployer_m2m_pipline_instance.</li>
+		<li>Fixed UI Policy to control the read-only state of "Enforce Downgrade" on the Deployment form.</li>
 	</ol>
 
 
@@ -639,14 +642,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2023-02-24 10:04:44</sys_created_on>
         <sys_id>cb800c901b1965105b76777d8b4bcb0a</sys_id>
-        <sys_mod_count>393</sys_mod_count>
+        <sys_mod_count>395</sys_mod_count>
         <sys_name>manual</sys_name>
         <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
         <sys_policy/>
         <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
         <sys_update_name>sys_ui_page_cb800c901b1965105b76777d8b4bcb0a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-02 17:12:26</sys_updated_on>
+        <sys_updated_on>2026-12-08 13:48:41</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>cb800c901b1965105b76777d8b4bcb0a</id>

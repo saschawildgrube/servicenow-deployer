@@ -15,7 +15,7 @@
         <license_model>none</license_model>
         <logo/>
         <menu/>
-        <name>Deployer WORK IN PROGRESS</name>
+        <name>Deployer</name>
         <package_json/>
         <package_resolver_version/>
         <private>false</private>

@@ -76,7 +76,9 @@
 	{
 		var strEncoded = x_snc_devtools.HtmlEncode(strValue);
 		// DevTools leaves quotes intact and converts line feeds to HTML tags.
-		return strEncoded.replace(/"/g,'&#34;').replace(/'/g,'&#39;').replace(/<br\/>/g,'&#10;');
+		strEncoded = strEncoded.replace(/"/g,'&#34;');
+		strEncoded = strEncoded.replace(/'/g,'&#39;');
+		return strEncoded.replace(/<br\/>/g,'&#10;');
 	}
 
 	function HtmlRenderPageRepositoryViewerStateForm()

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-01-02 13:34:47</sys_created_on>
+        <sys_id>2ac3ee27af8f4e8cb0bbfe36fbc99379</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Deployer WORK IN PROGRESS" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Deployer WORK IN PROGRESS">394148f9db1c2d906a03dad1f396197a</sys_scope>
+        <sys_update_name>sys_atf_step_2ac3ee27af8f4e8cb0bbfe36fbc99379</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-01-02 13:36:44</sys_updated_on>
+        <table/>
+        <test display_value="Deployer - CreateRepositoryApplicationStatus">f5cfd5357c0a48e7b6b6480152cdfdae</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=2ac3ee27af8f4e8cb0bbfe36fbc99379"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>2ac3ee27af8f4e8cb0bbfe36fbc99379</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-01-02 13:34:47</sys_created_on>
+        <sys_id>9e3d276efd5842fb8955c56f22022fa1</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-01-02 13:36:44</sys_updated_on>
+        <value>(function(outputs, steps, stepResult, assertEqual)&#13;
+{&#13;
+	var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
+	test.SetResult(true);&#13;
+&#13;
+	function CheckCreatedRecord(vInput, vExpected, vResult)&#13;
+	{&#13;
+		var IsValidRecord = x_snc_devtools.IsValidRecord;&#13;
+		if (IsValidRecord(vResult) == false)&#13;
+		{&#13;
+			return false;&#13;
+		}&#13;
+&#13;
+		var grRepoAppStatus = x_snc_devtools.GetRecord(&#13;
+			'x_snc_deployer_repository_application_status', vResult.getUniqueValue());&#13;
+		if (IsValidRecord(grRepoAppStatus) == false)&#13;
+		{&#13;
+			return false;&#13;
+		}&#13;
+&#13;
+		for (var strField in vExpected)&#13;
+		{&#13;
+			if (x_snc_devtools.GetStringValue(grRepoAppStatus.getValue(strField)) !== vExpected[strField])&#13;
+			{&#13;
+				test.Log('Unexpected value for ' + strField);&#13;
+				return false;&#13;
+			}&#13;
+		}&#13;
+		return true;&#13;
+	}&#13;
+&#13;
+	function TestCase_CreateRepositoryApplicationStatus(strMode, strBranch, strVersion)&#13;
+	{&#13;
+		var strRepoUrl = 'https://example.invalid/deployer-atf.git';&#13;
+		test.TestCase(&#13;
+			'Function CreateRepositoryApplicationStatus() - ' + strMode,&#13;
+			CreateRepositoryApplicationStatus,&#13;
+			{&#13;
+				'strRepoUrl': strRepoUrl,&#13;
+				'strMode': strMode,&#13;
+				'strBranch': strBranch,&#13;
+				'strVersion': strVersion&#13;
+			},&#13;
+			{&#13;
+				'repo_url': strRepoUrl,&#13;
+				'mode': strMode,&#13;
+				'branch': strBranch,&#13;
+				'version': strVersion,&#13;
+				'status': 'draft',&#13;
+				'errors': '0'&#13;
+			},&#13;
+			CheckCreatedRecord);&#13;
+	}&#13;
+&#13;
+	TestCase_CreateRepositoryApplicationStatus('deployment', 'release', '2.3.4');&#13;
+	TestCase_CreateRepositoryApplicationStatus('checkout', 'feature/atf', '');&#13;
+	TestCase_CreateRepositoryApplicationStatus('preview', 'preview/atf', '');&#13;
+&#13;
+	return test.GetResult();&#13;
+})(outputs, steps, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>2ac3ee27af8f4e8cb0bbfe36fbc99379</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-01-02 13:34:47</sys_created_on>
+        <sys_id>2d065f1f672742bc9d252f411d744751</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-01-02 13:34:47</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

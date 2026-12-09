@@ -32,15 +32,12 @@
         <name>Get New Status For Same Branch</name>
         <onclick/>
         <order>100</order>
-        <script><![CDATA[var grRepoAppStatus = new GlideRecord(current.getTableName());
-grRepoAppStatus.newRecord();
-grRepoAppStatus.repo_url = current.getValue('repo_url');
-grRepoAppStatus.mode = current.getValue('mode');
-grRepoAppStatus.branch = current.getValue('branch');
-grRepoAppStatus.version = current.getValue('version');
-grRepoAppStatus.status = 'draft';
-grRepoAppStatus.errors = 0;
-if (grRepoAppStatus.insert())
+        <script><![CDATA[var grRepoAppStatus = CreateRepositoryApplicationStatus(
+	current.getValue('repo_url'),
+	current.getValue('mode'),
+	current.getValue('branch'),
+	current.getValue('version'));
+if (x_snc_devtools.IsValidRecord(grRepoAppStatus))
 {
 	action.setRedirectURL(grRepoAppStatus);
 }

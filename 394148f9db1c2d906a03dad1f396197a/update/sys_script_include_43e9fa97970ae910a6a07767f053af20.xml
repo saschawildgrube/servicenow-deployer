@@ -5,7 +5,7 @@
         <api_name>x_snc_deployer.HtmlRenderRepoDependencies</api_name>
         <caller_access/>
         <client_callable>false</client_callable>
-        <description>Renders the html dependency tree or list based on a given dependencytree object.</description>
+        <description>Renders the dependency tree, list or graph for a repository application.</description>
         <mobile_callable>false</mobile_callable>
         <name>HtmlRenderRepoDependencies</name>
         <sandbox_callable>false</sandbox_callable>
@@ -22,6 +22,8 @@
 	var StringFormat = x_snc_devtools.StringFormat;
 	var GetDependencyListFromTree = x_snc_devtools.GetDependencyListFromTree;
 	var HtmlRenderRoundedBox = x_snc_devtools.HtmlRenderRoundedBox;
+	var DependencyTreeGetMermaid = x_snc_devtools.DependencyTreeGetMermaid;
+	var HtmlRenderMermaid = x_snc_devtools.HtmlRenderMermaid;
 		
 	strMode = GetStringValue(strMode);
 	aHidePackages = GetArrayValue(aHidePackages);
@@ -218,7 +220,7 @@
 		var nPackageCount = 0;
 		for (var nPackage = 0; nPackage < aPackageList.length; nPackage++)
 		{
-			if (aPackageList[nPackage]['dependency_status'] != 'circular')
+			if (GetValue(aPackageList,nPackage,'dependency_status') != 'circular')
 			{
 				nPackageCount++;
 			}
@@ -241,7 +243,17 @@
 			return HtmlRenderError('Could not identify the given package or its dependencies!');
 		}	
 
-		strHtml += HtmlRenderPackage(oPackage,0);
+		if (strMode == 'graph')
+		{
+			var strMermaidCode = DependencyTreeGetMermaid(oPackage);
+			strHtml += HtmlRenderMermaid(strMermaidCode);
+			var strDependencyStatusSummary = GetStringValue(GetValue(oPackage,'dependency_status_summary'));
+			bError = strDependencyStatusSummary != 'ok' && strDependencyStatusSummary != 'out_of_scope';
+		}
+		else
+		{
+			strHtml += HtmlRenderPackage(oPackage,0);
+		}
 		
 		if (AppGetProperty('logging.verbosity') == 'debug')
 		{

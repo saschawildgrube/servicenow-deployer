@@ -72,6 +72,15 @@
 			break;
 	}
 	
+	function EncodeHtml(strValue)
+	{
+		var strEncoded = x_snc_devtools.HtmlEncode(strValue);
+		// DevTools leaves quotes intact and converts line feeds to HTML tags.
+		strEncoded = strEncoded.replace(/"/g,'&#34;');
+		strEncoded = strEncoded.replace(/'/g,'&#39;');
+		return strEncoded.replace(/<br\/>/g,'&#10;');
+	}
+
 	function HtmlRenderPageRepositoryViewerStateForm()
 	{
 		var strHtml = '';
@@ -82,9 +91,9 @@
 		strHtml += '<form>'; //' action="'+strFormAction+'">';
 
 		strHtml += '<label for="repourl">Repository</label><br/>';
-		strHtml += '<input type="text" name="repourl" id="url" size="200" value="'+strRepoUrl+'"></input><br/>';
+		strHtml += '<input type="text" name="repourl" id="url" size="200" value="'+EncodeHtml(strRepoUrl)+'"></input><br/>';
 		strHtml += '<label for="version">Version</label><br/>';
-		strHtml += '<input type="text" name="version" id="version" size="12" value="'+strVersion+'"></input><br/>';
+		strHtml += '<input type="text" name="version" id="version" size="12" value="'+EncodeHtml(strVersion)+'"></input><br/>';
 		
 		strHtml += '<input type="hidden" name="state" value="viewer"></input><br/>';
 
@@ -101,8 +110,7 @@
 
 		// Ad-hoc or canned?
 		
-		var strUrlList = '';
-		var strUrlTree = '';
+		var strViewerUrl = '';
 		
 		var dependencytree = null;
 		if (IsValidSysId(strRepoAppStatusSysId) == true)
@@ -118,22 +126,25 @@
 				}
 				else
 				{
-					strRepoUrl = GetValue(dependencytree,'x_snc_devtools_repo_url');
+					strRepoUrl = GetStringValue(grRepoAppSatus.repo_url);
 					strVersion = GetValue(dependencytree,'version');
-					strUrlList = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=list&hide='+strHide;		
-					strUrlTree = '?repository_application_status='+encodeURI(strRepoAppStatusSysId)+'&state=viewer&mode=tree&hide='+strHide;	
+					strViewerUrl = '?repository_application_status='+encodeURIComponent(strRepoAppStatusSysId)+'&state=viewer&mode=';
 					
 				}
 			}
 		}
 		if (IsObject(dependencytree) == false)
 		{
-			dependencytree = GetRepoDependencyTree(strRepoUrl,strVersion);
-			strUrlList = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=list&hide='+strHide;		
-			strUrlTree = '?repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&state=viewer&mode=tree&hide='+strHide;
+			dependencytree = GetRepoDependencyTree(strRepoUrl,'deployment',strVersion);
+			if (IsObject(dependencytree) == true)
+			{
+				strRepoUrl = GetStringValue(GetValue(dependencytree,'x_snc_devtools_repo_url'));
+			}
+			strViewerUrl = '?repourl='+encodeURIComponent(strRepoUrl)+'&version='+encodeURIComponent(strVersion)+'&state=viewer&mode=';
 
 		}
 		
+		var strHideQuery = '&hide='+encodeURIComponent(strHide);
 		var strRepoType = GetRepositoryType(strRepoUrl);
 		var grCredential = GetCredentialForRepository(strRepoUrl);			
 		
@@ -144,17 +155,28 @@
 
 		if (IsValidSysId(strRepoAppStatusSysId) == false)
 		{
-			strHtml += '<a href="?state=form&repourl='+encodeURI(strRepoUrl)+'&version='+encodeURI(strVersion)+'&hide='+strHide+'">Back</a><br/>';
+			var strBackUrl = '?state=form&repourl='+encodeURIComponent(strRepoUrl)+'&version='+encodeURIComponent(strVersion)+strHideQuery;
+			strHtml += '<a href="'+EncodeHtml(strBackUrl)+'">Back</a><br/>';
 		}
 		else
 		{
-			strHtml += '<a href="/x_snc_deployer_repository_application_status.do?sys_id='+strRepoAppStatusSysId+'">Back</a><br/>';
+			strHtml += '<a href="/x_snc_deployer_repository_application_status.do?sys_id='+EncodeHtml(encodeURIComponent(strRepoAppStatusSysId))+'">Back</a><br/>';
 		}
 		
 		
-		strHtml += '<b>Repository Url:</b>&#160;<a href="'+strRepoUrl+'" target="_blank">'+strRepoUrl+'</a><br/>';
-		strHtml += '<b>Version:</b> '+strVersion+'<br/>';
-		strHtml += '<b>Source Control System:</b> ' + strRepoType + '<br/>';
+		var strRepoUrlHtml = EncodeHtml(strRepoUrl);
+		strHtml += '<b>Repository Url:</b>&#160;';
+		if (IsValidUrl(strRepoUrl) == true)
+		{
+			strHtml += '<a href="'+strRepoUrlHtml+'" target="_blank" rel="noopener noreferrer">'+strRepoUrlHtml+'</a>';
+		}
+		else
+		{
+			strHtml += strRepoUrlHtml;
+		}
+		strHtml += '<br/>';
+		strHtml += '<b>Version:</b> '+EncodeHtml(strVersion)+'<br/>';
+		strHtml += '<b>Source Control System:</b> ' + EncodeHtml(strRepoType) + '<br/>';
 
 		strHtml += '<b>Credential available:</b> ' + ((IsValidRecord(grCredential))?('yes'):('no')) + '<br/>';
 
@@ -178,12 +200,17 @@
 				{
 					id: 'list',
 					text: 'Dependency List',
-					url: strUrlList
+					url: EncodeHtml(strViewerUrl+'list'+strHideQuery)
 				},
 				{
 					id: 'tree',
 					text: 'Dependency Tree',
-					url: strUrlTree
+					url: EncodeHtml(strViewerUrl+'tree'+strHideQuery)
+				},
+				{
+					id: 'graph',
+					text: 'Dependency Graph',
+					url: EncodeHtml(strViewerUrl+'graph'+strHideQuery)
 				},
 			],
 			strMode);

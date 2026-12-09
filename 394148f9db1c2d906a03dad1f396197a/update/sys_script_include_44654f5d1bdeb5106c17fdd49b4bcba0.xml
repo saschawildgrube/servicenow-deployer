@@ -11,6 +11,11 @@
         <sandbox_callable>false</sandbox_callable>
         <script><![CDATA[function GetStatus(aWhiteListPlugins, aWhiteListStoreApps,vWhiteListApps)
 {
+	var GetKeys = x_snc_devtools.GetKeys;
+	var GetArrayValue = x_snc_devtools.GetArrayValue;
+	var GetValue = x_snc_devtools.GetValue;
+	var IsValidSysId = x_snc_devtools.IsValidSysId;
+	var IsValidVersion = x_snc_devtools.IsValidVersion;
 	var GetStringValue = x_snc_devtools.GetStringValue;
 	var GetAppRecord = x_snc_devtools.GetAppRecord;
 	var GetInstanceInfo = x_snc_devtools.GetInstanceInfo;
@@ -53,9 +58,50 @@
 	{
 		status.store_apps = [];
 	}
-	
+	// Include requested IDs even when the target has no Store app record.
+	var aStoreAppIds = GetArrayValue(aWhiteListStoreApps);
+	var storeAppsById = {};
+	for (var nApp = 0; nApp < aStoreAppIds.length; nApp++)
+	{
+		var strAppId = GetStringValue(aStoreAppIds[nApp]);
+		if (IsValidSysId(strAppId) == true)
+		{
+			storeAppsById[strAppId] = null;
+		}
+	}
+	for (var nApp = 0; nApp < status.store_apps.length; nApp++)
+	{
+		var storeApp = GetValue(status.store_apps,nApp);
+		var strAppId = GetStringValue(storeApp.sys_id);
+		storeApp._store_app_versions = [];
+		storeAppsById[strAppId] = storeApp;
+	}
 
-	
+	var aSourceAppIds = GetKeys(storeAppsById);
+	if (aSourceAppIds.length > 0)
+	{
+		var grVersion = new GlideRecord('sys_app_version');
+		grVersion.addQuery('source_app_id','IN',aSourceAppIds.join(','));
+		grVersion.query();
+		while (grVersion.next())
+		{
+			var strAppId = grVersion.getValue('source_app_id');
+			var strVersion = grVersion.getValue('version');
+			if (IsValidVersion(strVersion) == false)
+			{
+				continue;
+			}
+			var storeApp = storeAppsById[strAppId];
+			if (storeApp == null)
+			{
+				storeApp = {sys_id: strAppId, _store_app_versions: []};
+				storeAppsById[strAppId] = storeApp;
+				status.store_apps.push(storeApp);
+			}
+			storeApp._store_app_versions.push(strVersion);
+		}
+	}
+
 	return status;
 }]]></script>
         <sys_class_name>sys_script_include</sys_class_name>

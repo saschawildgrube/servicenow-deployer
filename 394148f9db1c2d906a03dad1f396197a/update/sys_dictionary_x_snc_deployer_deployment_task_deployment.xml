@@ -39,6 +39,7 @@
         <next_element/>
         <primary>false</primary>
         <read_only>true</read_only>
+        <read_only_option>instance_configured</read_only_option>
         <read_roles/>
         <reference display_value="" name="x_snc_deployer_deployment">x_snc_deployer_deployment</reference>
         <reference_cascade_rule>delete</reference_cascade_rule>

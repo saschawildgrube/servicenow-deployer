@@ -15,7 +15,7 @@
         <license_model>none</license_model>
         <logo/>
         <menu/>
-        <name>Deployer</name>
+        <name>Deployer WORK IN PROGRESS</name>
         <package_json/>
         <package_resolver_version/>
         <private>false</private>
@@ -43,7 +43,7 @@
         <user_role/>
         <vendor/>
         <vendor_prefix/>
-        <version>1.27.0</version>
+        <version>1.28.0</version>
         <x_snc_devtools_documentation_url>https://www.wildgrube.com/servicenow-deployer</x_snc_devtools_documentation_url>
         <x_snc_devtools_maintainer>Sascha Wildgrube</x_snc_devtools_maintainer>
         <x_snc_devtools_maintainer_email>sascha@wildgrube.com</x_snc_devtools_maintainer_email>

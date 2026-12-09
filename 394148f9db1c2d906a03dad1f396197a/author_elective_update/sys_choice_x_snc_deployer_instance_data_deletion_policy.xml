@@ -6,6 +6,7 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2024-02-12 13:15:53</sys_created_on>
+            <sys_id>870621b3c3d8db107b53eecd2b013137</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>data_deletion_policy</sys_name>
             <sys_package display_value="Deployer" source="x_snc_deployer">394148f9db1c2d906a03dad1f396197a</sys_package>
@@ -29,6 +30,7 @@
             <sys_created_on>2024-02-12 13:15:53</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>3f55fb25c341d31452508d8dc0013115</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-12 13:15:53</sys_updated_on>
@@ -48,6 +50,7 @@
             <sys_created_on>2024-02-12 13:16:13</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>f355fb25c341d31452508d8dc0013117</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-12 13:16:13</sys_updated_on>
@@ -67,6 +70,7 @@
             <sys_created_on>2024-02-12 13:16:26</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
+            <sys_id>bb55fb25c341d31452508d8dc0013118</sys_id>
             <sys_mod_count>2</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2024-02-12 13:59:10</sys_updated_on>

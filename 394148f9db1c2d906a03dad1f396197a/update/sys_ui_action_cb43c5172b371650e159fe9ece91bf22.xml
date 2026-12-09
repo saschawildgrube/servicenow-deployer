@@ -39,11 +39,11 @@
 	current.getValue('version'));
 if (x_snc_devtools.IsValidRecord(grRepoAppStatus))
 {
-	action.setRedirectURL(grRepoAppStatus);
+	x_snc_devtools.RedirectToRecord(grRepoAppStatus);
 }
 else
 {
-	action.setRedirectURL(current);
+	x_snc_devtools.RedirectToRecord(current);
 }
 ]]></script>
         <show_form_icon_only>false</show_form_icon_only>
